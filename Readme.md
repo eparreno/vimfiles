@@ -12,6 +12,19 @@ That's it. Really. You don't even need to link `.vimrc`
 
 The setup will automatically install [vim-plug](https://github.com/junegunn/vim-plug) on first run.
 
+## Neovim
+
+This repo is shared between Vim and Neovim.
+
+Create a symlink so Neovim loads this config:
+
+```bash
+mkdir -p ~/.config/nvim
+ln -sfn ~/.vim/init.vim ~/.config/nvim/init.vim
+```
+
+`~/.vim/init.vim` sets runtime paths and sources `~/.vim/vimrc`.
+
 ## Base Customizations
 
 - **Leader key**: `<space>`
@@ -46,13 +59,16 @@ The setup will automatically install [vim-plug](https://github.com/junegunn/vim-
 - `<leader>v` - New vertical split
 - `<leader>s` - New horizontal split
 - `<leader>0` - Toggle NERDTree
-- `<leader>t` - Recursively toggle fold
+- `<leader>t` - Recursively toggle fold (`zA`)
 - `<Tab>` - Previous buffer (BufSurf)
 - `<S-Tab>` - Next buffer (BufSurf)
 - `<C-c>` - Close current buffer
 - `<C-p>` - Open CtrlP fuzzy finder
 - Arrow keys in normal mode are disabled (for training)
-- Arrow keys in command mode resize windows
+- `<C-Up/Down/Left/Right>` - Resize splits
+
+If BufSurf is unavailable, `<Tab>` and `<S-Tab>` fall back to built-in buffer navigation.
+If NERDTree is unavailable, `<leader>0` falls back to `:Lexplore`.
 
 ### Insert Mode
 - `jj` or `kk` - Exit to normal mode
@@ -68,6 +84,9 @@ The configuration uses [vim-plug](https://github.com/junegunn/vim-plug) for plug
 
 ### Installed Plugins
 
+Linting note: ALE is configured as the primary async linter/fixer.
+Lightline is configured independently of external linter plugins.
+
 - **[ale](https://github.com/dense-analysis/ale)** - Asynchronous linting engine
   - Auto-fix on save enabled
   - Python: isort, yapf, all linters
@@ -81,7 +100,6 @@ The configuration uses [vim-plug](https://github.com/junegunn/vim-plug) for plug
 - **[vim-autoclose](https://github.com/Townk/vim-autoclose)** - Auto-close quotes, parentheses, brackets
 - **[supertab](https://github.com/ervandew/supertab)** - Tab completion
 - **[ctrlp.vim](https://github.com/kien/ctrlp.vim)** - Fuzzy file finder
-- **[syntastic](https://github.com/scrooloose/syntastic)** - Syntax checking (passive mode for most files)
 
 #### Language-Specific
 - **[vim-ruby](https://github.com/vim-ruby/vim-ruby)** - Ruby support
@@ -96,6 +114,7 @@ The configuration uses [vim-plug](https://github.com/junegunn/vim-plug) for plug
 
 ```
 ~/.vim/
+├── init.vim         # Neovim entrypoint (sources vimrc)
 ├── vimrc           # Main configuration file
 ├── config.vim      # General settings and options
 ├── plugins.vim     # Plugin definitions and configurations
@@ -107,4 +126,3 @@ The configuration uses [vim-plug](https://github.com/junegunn/vim-plug) for plug
 ## Customization
 
 Create `~/.vimrc.local` for any personal customizations that you don't want to commit to the repository.
- q q

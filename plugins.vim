@@ -14,7 +14,6 @@ let g:ale_lsp_suggestions = 1
 let g:ale_linters = {'python': 'all'}
 let g:ale_fixers = {'python': ['isort', 'yapf', 'remove_trailing_lines', 'trim_whitespace']}
 let g:ale_go_gofmt_options = '-s'
-let g:ale_go_gometalinter_options = '— enable=gosimple — enable=staticcheck'
 let g:ale_completion_enabled = 1
 let g:ale_echo_msg_error_str = 'E'
 let g:ale_echo_msg_warning_str = 'W'
@@ -28,7 +27,7 @@ let g:lightline = {
       \   'filename': 'LightLineFilename'
       \ },
       \ 'active': {
-      \   'right': [ [ 'syntastic', 'lineinfo' ], ['percent'], [ 'fileformat', 'fileencoding', 'filetype' ] ]
+      \   'right': [ [ 'lineinfo' ], ['percent'], [ 'fileformat', 'fileencoding', 'filetype' ] ]
       \ }
       \}
 
@@ -44,7 +43,6 @@ Plug 'ervandew/supertab'
 Plug 'pangloss/vim-javascript'
 Plug 'slim-template/vim-slim'
 
-Plug 'Townk/vim-autoclose'
 let g:AutoClosePairs_add = "|"
 
 Plug 'leafgarland/typescript-vim'
@@ -59,14 +57,6 @@ let g:ctrlp_cmd = 'CtrlP'
 let g:ctrlp_user_command = ['.git', 'cd %s && git ls-files . -co --exclude-standard', 'find %s -type f']
 let g:ctrlp_use_caching = 0
 let g:ctrlp_switch_buffer = -1 " open in new buffer
-
-Plug 'scrooloose/syntastic'
-let g:syntastic_enable_signs=1
-" let g:syntastic_echo_current_error=1
-let g:syntastic_auto_loc_list=0
-let g:syntastic_mode_map={ 'mode': 'active','active_filetypes': [],'passive_filetypes': ['html', 'cucumber', 'scss'] }
-let g:syntastic_ruby_checkers = ['rubocop']
-let g:syntastic_python_checkers = ['flake8']
 
 " Initialize plugin system
 " - Automatically executes `filetype plugin indent on` and `syntax enable`.

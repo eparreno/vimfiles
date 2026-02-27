@@ -11,7 +11,6 @@ set hidden                      " switch between buffers without saving them
 " set visualbell                  " no sounds
 set backspace=indent,eol,start  " make backspace work as expected
 set clipboard=unnamed           " use system clipboard
-set re=1                        " use old regex engine http://goo.gl/ql7BtI
 " set colorcolumn=80              " vertical ruler
 
 " Backup & swap
@@ -47,7 +46,9 @@ set smartcase               " ... unless they contain at least one capital lette
 set gdefault                " /g flag on :s substitutions by default
 
 " Look & Feel
-set t_Co=256                " use 256 colors terminal
+if has('termguicolors')
+  set termguicolors
+endif
 set background=dark 		    " dark background
 set ttyfast                 " fast terminal connection
 set scrolloff=2             " min. number of screen lines above and below the cursor.
@@ -57,7 +58,9 @@ syntax enable 			        " enable syntax highlight
 filetype plugin indent on   "allow auto-indenting depending on file type
 filetype plugin on
 
-set pastetoggle=<F2>        " toggle paste  mode
+if exists('+pastetoggle')
+  set pastetoggle=<F2>      " toggle paste mode
+endif
 
 set tags=.tags,tags
 
@@ -65,10 +68,16 @@ set tags=.tags,tags
 " setl foldmethod=indent
 
 " Autodelete trailing whitespaces when saving
-autocmd BufWritePre * :silent! %s/\s\+$//e
+augroup config_trim_ws
+  autocmd!
+  autocmd BufWritePre * silent! %s/\s\+$//e
+augroup END
 
 " When editing a file, always jump to the last known cursor position.
-autocmd BufReadPost *
-  \ if line("'\"") > 0 |
-  \   exe "normal g`\"" |
-  \ endif
+augroup config_last_cursor
+  autocmd!
+  autocmd BufReadPost *
+    \ if line("'\"") > 0 |
+    \   exe "normal! g`\"" |
+    \ endif
+augroup END
