@@ -30,7 +30,21 @@ let mapleader = ' '
 let maplocalleader = ' '
 source ~/.vim/mappings.vim
 
-colorscheme nord
+function! s:TryColorSchemes(list) abort
+  for l:name in a:list
+    try
+      execute 'colorscheme ' . l:name
+      return
+    catch /^Vim\%((\a\+)\)\=:E185/
+    endtry
+  endfor
+endfunction
+
+if has('nvim')
+  call s:TryColorSchemes(['kanagawa', 'rusty', 'nord'])
+else
+  call s:TryColorSchemes(['rusty', 'nord'])
+endif
 
 " Autocommands ------------------------
 

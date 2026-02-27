@@ -7,6 +7,13 @@ Plug 'airblade/vim-gitgutter'
 Plug 'ton/vim-bufsurf'
 Plug 'Vimjas/vim-python-pep8-indent'
 
+" Theme plugins
+Plug 'armannikoyan/rusty'
+if has('nvim')
+  Plug 'catppuccin/nvim', { 'as': 'catppuccin' }
+  Plug 'rebelot/kanagawa.nvim'
+endif
+
 Plug 'dense-analysis/ale'
 " Set this variable to 1 to fix files when you save them.
 let g:ale_fix_on_save = 1
