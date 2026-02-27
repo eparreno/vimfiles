@@ -10,13 +10,38 @@ set autoread                    " auto-reload buffers when file changed on disk
 set hidden                      " switch between buffers without saving them
 " set visualbell                  " no sounds
 set backspace=indent,eol,start  " make backspace work as expected
-set clipboard=unnamed           " use system clipboard
+if has('clipboard')
+  if has('unnamedplus')
+    set clipboard=unnamed,unnamedplus
+  else
+    set clipboard=unnamed
+  endif
+endif
 " set colorcolumn=80              " vertical ruler
 
 " Backup & swap
 set nobackup
 set nowritebackup
 set noswapfile
+
+" Persistent undo
+if has('persistent_undo')
+  set undofile
+
+  if has('nvim')
+    let s:undo_dir = stdpath('state') . '/undo'
+  elseif exists('*stdpath')
+    let s:undo_dir = stdpath('data') . '/undo'
+  else
+    let s:undo_dir = expand('~/.vim/undo')
+  endif
+
+  if !isdirectory(s:undo_dir)
+    call mkdir(s:undo_dir, 'p', 0700)
+  endif
+
+  let &undodir = s:undo_dir
+endif
 
 " Whitespace stuff
 set expandtab                   " use spaces, not tabs
@@ -67,10 +92,23 @@ set tags=.tags,tags
 " Folding
 " setl foldmethod=indent
 
+function! TrimTrailingWhitespace()
+  if &buftype !=# ''
+    return
+  endif
+  if index(['markdown', 'diff'], &filetype) >= 0
+    return
+  endif
+
+  let l:view = winsaveview()
+  silent! %s/\s\+$//e
+  call winrestview(l:view)
+endfunction
+
 " Autodelete trailing whitespaces when saving
 augroup config_trim_ws
   autocmd!
-  autocmd BufWritePre * silent! %s/\s\+$//e
+  autocmd BufWritePre * call TrimTrailingWhitespace()
 augroup END
 
 " When editing a file, always jump to the last known cursor position.

@@ -5,11 +5,18 @@
 " Plugins (vim-plug) https://github.com/junegunn/vim-plug
 " Automatic installation.
 " https://github.com/junegunn/vim-plug/wiki/tips#automatic-installation
-let data_dir = has('nvim') ? stdpath('data') . '/site' : '~/.vim'
- if empty(glob(data_dir . '/autoload/plug.vim'))
-   silent execute '!curl -fLo '.data_dir.'/autoload/plug.vim --create-dirs  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
-   autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
- endif
+if has('nvim')
+  let data_dir = stdpath('data') . '/site'
+elseif exists('*stdpath')
+  let data_dir = stdpath('data')
+else
+  let data_dir = expand('~/.vim')
+endif
+
+if empty(glob(data_dir . '/autoload/plug.vim'))
+  silent execute '!curl -fLo ' . shellescape(data_dir . '/autoload/plug.vim') . ' --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+  autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+endif
 
 source ~/.vim/plugins.vim
 source ~/.vim/config.vim

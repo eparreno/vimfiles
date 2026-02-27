@@ -32,10 +32,11 @@ ln -sfn ~/.vim/init.vim ~/.config/nvim/init.vim
 - **Indentation**: 2-space soft tabs (expandtab)
 - **Search**: case-insensitive (unless uppercase letters present), with `gdefault` flag
 - **Splitting**: vertical splits go right, horizontal splits go below
-- **Clipboard**: uses system clipboard
+- **Clipboard**: uses `unnamedplus` when available, otherwise `unnamed`
 - **Color scheme**: Nord
 - **Encoding**: UTF-8
-- **Auto-deletion**: trailing whitespaces removed on save
+- **Auto-deletion**: trailing whitespaces removed on save (except Markdown and diff)
+- **Undo history**: persistent undo enabled with a dedicated undo directory
 - **No backup/swap files**
 
 ## Mappings
