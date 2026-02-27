@@ -51,12 +51,8 @@ let g:typescript_indent_disable = 1
 Plug 'ngmy/vim-rubocop'
 let g:vimrubocop_config = '.rubocop.yml'
 
-Plug 'kien/ctrlp.vim'
-let g:ctrlp_map = '<c-p>'
-let g:ctrlp_cmd = 'CtrlP'
-let g:ctrlp_user_command = ['.git', 'cd %s && git ls-files . -co --exclude-standard', 'find %s -type f']
-let g:ctrlp_use_caching = 0
-let g:ctrlp_switch_buffer = -1 " open in new buffer
+Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+Plug 'junegunn/fzf.vim'
 
 " Initialize plugin system
 " - Automatically executes `filetype plugin indent on` and `syntax enable`.

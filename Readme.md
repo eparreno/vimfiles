@@ -39,6 +39,12 @@ ln -sfn ~/.vim/init.vim ~/.config/nvim/init.vim
 - **Undo history**: persistent undo enabled with a dedicated undo directory
 - **No backup/swap files**
 
+You can customize whitespace-trim exclusions in `~/.vimrc.local`:
+
+```vim
+let g:trim_ws_exclude = ['markdown', 'diff', 'gitcommit']
+```
+
 ## Mappings
 
 ### Leader Key
@@ -64,12 +70,13 @@ ln -sfn ~/.vim/init.vim ~/.config/nvim/init.vim
 - `<Tab>` - Previous buffer (BufSurf)
 - `<S-Tab>` - Next buffer (BufSurf)
 - `<C-c>` - Close current buffer
-- `<C-p>` - Open CtrlP fuzzy finder
+- `<C-p>` - Open FZF file finder (`:Files`)
 - Arrow keys in normal mode are disabled (for training)
 - `<C-Up/Down/Left/Right>` - Resize splits
 
 If BufSurf is unavailable, `<Tab>` and `<S-Tab>` fall back to built-in buffer navigation.
 If NERDTree is unavailable, `<leader>0` falls back to `:Lexplore`.
+If FZF is unavailable, `<C-p>` is left unbound.
 
 ### Insert Mode
 - `jj` or `kk` - Exit to normal mode
@@ -100,7 +107,8 @@ Lightline is configured independently of external linter plugins.
 - **[vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator)** - Seamless tmux/vim navigation
 - **[vim-autoclose](https://github.com/Townk/vim-autoclose)** - Auto-close quotes, parentheses, brackets
 - **[supertab](https://github.com/ervandew/supertab)** - Tab completion
-- **[ctrlp.vim](https://github.com/kien/ctrlp.vim)** - Fuzzy file finder
+- **[fzf](https://github.com/junegunn/fzf)** - Command-line fuzzy finder binary
+- **[fzf.vim](https://github.com/junegunn/fzf.vim)** - Vim/Neovim fuzzy finder commands
 
 #### Language-Specific
 - **[vim-ruby](https://github.com/vim-ruby/vim-ruby)** - Ruby support

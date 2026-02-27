@@ -55,6 +55,10 @@ nnoremap <leader>q :q<CR>       " Quit
 nnoremap <leader>v :vsp<CR>  " New vertical window
 nnoremap <leader>s :sp<CR>   " New horizontal window
 
+if exists(':Files')
+  nnoremap <silent> <C-p> :Files<CR>
+endif
+
 if exists(':BufSurfBack')
   nnoremap <silent> <Tab> :BufSurfBack<CR> " Previous buffer
   nnoremap <silent> <S-Tab> :BufSurfForward<CR> " Next buffer

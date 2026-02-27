@@ -96,7 +96,9 @@ function! TrimTrailingWhitespace()
   if &buftype !=# ''
     return
   endif
-  if index(['markdown', 'diff'], &filetype) >= 0
+
+  let l:trim_ws_exclude = get(g:, 'trim_ws_exclude', ['markdown', 'diff'])
+  if index(l:trim_ws_exclude, &filetype) >= 0
     return
   endif
 
