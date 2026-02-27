@@ -75,13 +75,11 @@ if has('termguicolors')
   set termguicolors
 endif
 set background=dark 		    " dark background
-set ttyfast                 " fast terminal connection
 set scrolloff=2             " min. number of screen lines above and below the cursor.
 set laststatus=2            " show status line
 syntax enable 			        " enable syntax highlight
 
 filetype plugin indent on   "allow auto-indenting depending on file type
-filetype plugin on
 
 if exists('+pastetoggle')
   set pastetoggle=<F2>      " toggle paste mode
@@ -94,6 +92,9 @@ set tags=.tags,tags
 
 function! TrimTrailingWhitespace()
   if &buftype !=# ''
+    return
+  endif
+  if get(b:, 'trim_ws_disable', 0)
     return
   endif
 

@@ -14,8 +14,14 @@ else
 endif
 
 if empty(glob(data_dir . '/autoload/plug.vim'))
-  silent execute '!curl -fLo ' . shellescape(data_dir . '/autoload/plug.vim') . ' --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
-  autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+  if executable('curl')
+    silent execute '!curl -fLo ' . shellescape(data_dir . '/autoload/plug.vim') . ' --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+    autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+  else
+    echohl WarningMsg
+    echom 'vim-plug bootstrap skipped: curl not found in PATH'
+    echohl None
+  endif
 endif
 
 source ~/.vim/plugins.vim

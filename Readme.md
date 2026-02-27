@@ -11,6 +11,7 @@ git clone https://github.com/eparreno/vimfiles.git ~/.vim
 That's it. Really. You don't even need to link `.vimrc`
 
 The setup will automatically install [vim-plug](https://github.com/junegunn/vim-plug) on first run.
+If `curl` is not available, bootstrap is skipped and a warning is shown.
 
 ## Neovim
 
@@ -43,6 +44,12 @@ You can customize whitespace-trim exclusions in `~/.vimrc.local`:
 
 ```vim
 let g:trim_ws_exclude = ['markdown', 'diff', 'gitcommit']
+```
+
+Disable trimming for a specific buffer with:
+
+```vim
+let b:trim_ws_disable = 1
 ```
 
 ## Mappings
